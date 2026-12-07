@@ -1,10 +1,16 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Zihan%20Zhang&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Ph.D.%20Candidate%20%7C%20Physics-Informed%20ML%20%7C%20Semiconductor%20EDA&descSize=16&descAlignY=52" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=180&section=header&text=Zihan%20Zhang&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Ph.D.%20%7C%20Emerging%20Memory%20Systems%20%7C%20Physics-Informed%20ML&descSize=16&descAlignY=52" width="100%"/>
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=800&color=6366F1&center=true&vCenter=true&width=600&lines=Physics-Informed+Machine+Learning;ReRAM+Device+Modeling+%26+Optimization;Compute-in-Memory+%26+EDA" alt="Typing SVG" />
+<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=22&duration=3000&pause=800&color=6366F1&center=true&vCenter=true&width=600&lines=Workload-Aware+Memory+Co-Design;Physics-Informed+Machine+Learning;From+Device+Models+to+Architectures" alt="Typing SVG" />
 
 <p>
+  <a href="https://shadyn3mo.github.io">
+    <img src="https://img.shields.io/badge/Website-shadyn3mo.github.io-6366F1?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/>
+  </a>
+  <a href="https://scholar.google.com/citations?hl=en&user=cD5NZnQAAAAJ">
+    <img src="https://img.shields.io/badge/Google%20Scholar-Papers-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar"/>
+  </a>
   <a href="mailto:zihanz@outlook.com">
     <img src="https://img.shields.io/badge/Email-Contact-6366F1?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
   </a>
@@ -24,11 +30,11 @@
 
 ## 🌟 About Me
 
-Ph.D. Candidate in ECE at **Tufts University** (expected Dec 2026), bridging device physics with system-level design. I develop physics-informed ML methods for fast, accurate device modeling to enable better hardware design.
+Ph.D. in ECE from **Tufts University** (2026). My dissertation, *Workload-Aware Co-Design for Emerging Memory Systems: From Device Models to Architectures*, asks when a computing system can use denser memories such as RRAM and gain-cell eDRAM and still meet the lifetime, accuracy, and deadlines of its application. The endurance and retention limits of these memories constrain a design only where the workload exercises them, so I derive requirements from how a workload uses its memory and compare designs as complete caches and accelerators.
 
-Most recently a **Research Intern at onsemi** (Summer 2026), where I built physics-constrained ReRAM distribution models and co-developed a ReRAM crossbar compute-in-memory demo. At Tufts I led **msxFI**, the DNN reliability pipeline of the NSF-funded MemSysExplorer framework.
+Most recently an **ML Research Intern at onsemi** (Summer 2026), modeling ReRAM switching and resistance distributions. At Tufts I led **msxFI**, the DNN reliability pipeline of the NSF-funded MemSysExplorer framework.
 
-**Research Focus:** `ReRAM & NVM Devices` `Physics-Informed ML` `Compute-in-Memory` `EDA` `Reliability`
+**Research Focus:** `Emerging Memory Systems` `Design-Space Exploration` `Memory Reliability` `Physics-Informed ML` `RRAM & Gain-Cell eDRAM`
 
 ---
 
@@ -83,13 +89,21 @@ Most recently a **Research Intern at onsemi** (Summer 2026), where I built physi
 
 A physics-informed generative framework for ReRAM device-circuit co-design: a PINN handles forward prediction of device behavior, and a CVAE handles inverse design of operating parameters from target specifications.
 
+### PIGen-X: Closed-Loop Co-Design of RRAM Devices and Last-Level Caches with Physics-Guided Current Prediction
+![Journal](https://img.shields.io/badge/IEEE%20TCAD-Under%20Review-blue?style=for-the-badge)
+*First Author @ IEEE TCAD (journal extension of PIGen)*
+
+> ⚡ **56% to 59% Lower LLC Trace Energy** vs. equal-capacity SRAM &nbsp;|&nbsp; ✅ **0 of 120** selected designs missed their endurance requirement
+
+Extends PIGen to RRAM devices that switch differently: one predictor adapts a physics-based switching model to each device and learns a correction to its current. A closed loop from device to array to workload derives each cache line's endurance requirement from its writes over a service life and ranks complete last-level caches.
+
 ### Towards Energy-Efficient and Reliable Embedded DRAM via Application-Aware Optimizations
 ![Paper](https://img.shields.io/badge/Paper-ICCAD%202026-blue?style=for-the-badge)
 *Co-First Author @ IEEE/ACM ICCAD 2026*
 
-> ⚡ **81.6% LLC Energy Reduction** (DNN-only) &nbsp;|&nbsp; **59.3%** (mixed DNN/SPEC CPU)
+> ⚡ **64.6% Lower Inference LLC Energy** vs. FP32 uniform refresh &nbsp;|&nbsp; **81.6%** with INT8
 
-A workload- and variability-aware refresh strategy for eDRAM last-level caches that uses subarray access locality and DNN fault tolerance to relax refresh constraints, combined with INT8 quantization.
+MRB, a refresh policy for eDRAM last-level caches that keeps a few weak cells from setting the refresh rate of the whole cache: it raises the write-wordline voltage swing only on rarely written subarrays and relaxes the bit-error target for fault-tolerant DNN data.
 
 ### Event-Driven XR Task Partitioning on Heterogeneous Memory Fabrics
 ![Paper](https://img.shields.io/badge/Paper-ICCD%202026-blue?style=for-the-badge)
@@ -103,7 +117,7 @@ An architecture exploration framework for event-driven XR DNN workloads, compari
 [![GitHub](https://img.shields.io/badge/GitHub-MemSysExplorer-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TuftsECS/MemSysExplorer)
 *Collaborative Research @ NSF CIRC Program*
 
-I led **msxFI**, the bit-level fault-injection pipeline that models multi-level cell errors in ReRAM/FeFET and leakage-induced bit flips in eDRAM/DRAM to measure DNN accuracy loss. As Tech Team Lead I coordinated ~20 contributors across Tufts, Harvard, and Amherst College.
+I led **msxFI**, the bit-level fault-injection pipeline that models multi-level cell errors in ReRAM/FeFET and leakage-induced bit flips in eDRAM/DRAM to measure DNN accuracy loss. As a member of the tech team in a ~20-person collaboration across Tufts, Harvard, and Amherst College, I also added advanced-node eDRAM and DRAM support to the simulation backend.
 
 ---
 
